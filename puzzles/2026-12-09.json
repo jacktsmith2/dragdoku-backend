@@ -1,0 +1,49 @@
+{
+  "rows": [
+    "1+ Lip Sync Win",
+    "4+ Lip Sync Wins",
+    "No Maxi Wins"
+  ],
+  "cols": [
+    "Season 16",
+    "Season 7",
+    "Season 3"
+  ],
+  "row_sql": [
+    "id IN (SELECT id FROM queens GROUP BY id HAVING SUM(lip_sync_wins) >= 1)",
+    "id IN (SELECT id FROM queens GROUP BY id HAVING SUM(lip_sync_wins) >= 4)",
+    "id IN (SELECT id FROM queens GROUP BY id HAVING SUM(win) = 0)"
+  ],
+  "col_sql": [
+    "id IN (SELECT id FROM queens WHERE season_no = 16)",
+    "id IN (SELECT id FROM queens WHERE season_no = 7)",
+    "id IN (SELECT id FROM queens WHERE season_no = 3)"
+  ],
+  "row_desc": [
+    "Queen has at least one lip sync win.",
+    "Queen has at least four lip sync wins.",
+    "Queen has zero mini challenge wins."
+  ],
+  "col_desc": [
+    "Queen appeared in Season 16 (any franchise).",
+    "Queen appeared in Season 7 (any franchise).",
+    "Queen appeared in Season 3 (any franchise)."
+  ],
+  "answers": [
+    [
+      "546",
+      "86",
+      "436"
+    ],
+    [
+      "206",
+      "76",
+      "522"
+    ],
+    [
+      "205",
+      "81",
+      "25"
+    ]
+  ]
+}
