@@ -1,0 +1,49 @@
+{
+  "rows": [
+    "Season 17",
+    "Season 4",
+    "Season 14"
+  ],
+  "cols": [
+    "Returning Queen",
+    "2+ Lip Sync Wins",
+    "4+ Lip Sync Wins"
+  ],
+  "row_sql": [
+    "id IN (SELECT id FROM queens WHERE season_no = 17)",
+    "id IN (SELECT id FROM queens WHERE season_no = 4)",
+    "id IN (SELECT id FROM queens WHERE season_no = 14)"
+  ],
+  "col_sql": [
+    "id IN (SELECT id FROM queens GROUP BY id HAVING SUM(is_returning) >= 1)",
+    "id IN (SELECT id FROM queens GROUP BY id HAVING SUM(lip_sync_wins) >= 2)",
+    "id IN (SELECT id FROM queens GROUP BY id HAVING SUM(lip_sync_wins) >= 4)"
+  ],
+  "row_desc": [
+    "Queen appeared in Season 17 (any franchise).",
+    "Queen appeared in Season 4 (any franchise).",
+    "Queen appeared in Season 14 (any franchise)."
+  ],
+  "col_desc": [
+    "Queen returned to the competition during any season.",
+    "Queen has at least two lip sync wins.",
+    "Queen has at least four lip sync wins."
+  ],
+  "answers": [
+    [
+      "651",
+      "641",
+      "642"
+    ],
+    [
+      "532",
+      "43",
+      "78"
+    ],
+    [
+      "307",
+      "178",
+      "306"
+    ]
+  ]
+}
