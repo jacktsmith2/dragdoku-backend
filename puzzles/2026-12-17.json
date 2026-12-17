@@ -1,0 +1,49 @@
+{
+  "rows": [
+    "No Maxi Wins",
+    "2 Maxi Wins",
+    "Returning Queen"
+  ],
+  "cols": [
+    "Season 4",
+    "Season 15",
+    "Season 9"
+  ],
+  "row_sql": [
+    "id IN (SELECT id FROM queens GROUP BY id HAVING SUM(win) = 0)",
+    "id IN (SELECT id FROM queens GROUP BY id HAVING SUM(win) = 2)",
+    "id IN (SELECT id FROM queens GROUP BY id HAVING SUM(is_returning) >= 1)"
+  ],
+  "col_sql": [
+    "id IN (SELECT id FROM queens WHERE season_no = 4)",
+    "id IN (SELECT id FROM queens WHERE season_no = 15)",
+    "id IN (SELECT id FROM queens WHERE season_no = 9)"
+  ],
+  "row_desc": [
+    "Queen has zero mini challenge wins.",
+    "Queen has two mini challenge wins.",
+    "Queen returned to the competition during any season."
+  ],
+  "col_desc": [
+    "Queen appeared in Season 4 (any franchise).",
+    "Queen appeared in Season 15 (any franchise).",
+    "Queen appeared in Season 9 (any franchise)."
+  ],
+  "answers": [
+    [
+      "35",
+      "181",
+      "104"
+    ],
+    [
+      "99",
+      "194",
+      "161"
+    ],
+    [
+      "635",
+      "393",
+      "112"
+    ]
+  ]
+}
