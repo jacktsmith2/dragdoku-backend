@@ -1,0 +1,49 @@
+{
+  "rows": [
+    "Season 5",
+    "Returning Queen",
+    "Season 10"
+  ],
+  "cols": [
+    "2+ Maxi Wins",
+    "2+ Lip Sync Wins",
+    "1+ Lip Sync Win"
+  ],
+  "row_sql": [
+    "id IN (SELECT id FROM queens WHERE season_no = 5)",
+    "id IN (SELECT id FROM queens GROUP BY id HAVING SUM(is_returning) >= 1)",
+    "id IN (SELECT id FROM queens WHERE season_no = 10)"
+  ],
+  "col_sql": [
+    "id IN (SELECT id FROM queens GROUP BY id HAVING SUM(win) >= 2)",
+    "id IN (SELECT id FROM queens GROUP BY id HAVING SUM(lip_sync_wins) >= 2)",
+    "id IN (SELECT id FROM queens GROUP BY id HAVING SUM(lip_sync_wins) >= 1)"
+  ],
+  "row_desc": [
+    "Queen appeared in Season 5 (any franchise).",
+    "Queen returned to the competition during any season.",
+    "Queen appeared in Season 10 (any franchise)."
+  ],
+  "col_desc": [
+    "Queen has at least two mini challenge wins.",
+    "Queen has at least two lip sync wins.",
+    "Queen has at least one lip sync win."
+  ],
+  "answers": [
+    [
+      "58",
+      "25",
+      "661"
+    ],
+    [
+      "157",
+      "217",
+      "429"
+    ],
+    [
+      "126",
+      "136",
+      "121"
+    ]
+  ]
+}
