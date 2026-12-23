@@ -1,0 +1,49 @@
+{
+  "rows": [
+    "2+ Maxi Wins",
+    "1 Lip Sync Win",
+    "1+ Maxi Win"
+  ],
+  "cols": [
+    "Season 3",
+    "Season 9",
+    "Season 2"
+  ],
+  "row_sql": [
+    "id IN (SELECT id FROM queens GROUP BY id HAVING SUM(win) >= 2)",
+    "id IN (SELECT id FROM queens GROUP BY id HAVING SUM(lip_sync_wins) = 1)",
+    "id IN (SELECT id FROM queens GROUP BY id HAVING SUM(win) > 0)"
+  ],
+  "col_sql": [
+    "id IN (SELECT id FROM queens WHERE season_no = 3)",
+    "id IN (SELECT id FROM queens WHERE season_no = 9)",
+    "id IN (SELECT id FROM queens WHERE season_no = 2)"
+  ],
+  "row_desc": [
+    "Queen has at least two mini challenge wins.",
+    "Queen has one lip sync win.",
+    "Queen has at least one mini challenge win."
+  ],
+  "col_desc": [
+    "Queen appeared in Season 3 (any franchise).",
+    "Queen appeared in Season 9 (any franchise).",
+    "Queen appeared in Season 2 (any franchise)."
+  ],
+  "answers": [
+    [
+      "10",
+      "308",
+      "60"
+    ],
+    [
+      "29",
+      "106",
+      "18"
+    ],
+    [
+      "84",
+      "109",
+      "58"
+    ]
+  ]
+}
